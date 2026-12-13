@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#120a1a" />
+    <title>404 - 页面已被除外 | Ramil</title>
+    <script>
+      // Pick one language before first paint: saved site choice first, then the browser.
+      // Without JS the page simply stays in Chinese.
+      (function () {
+        var lang;
+        try {
+          lang = localStorage.getItem("site-language");
+        } catch (e) {}
+        if (lang !== "zh" && lang !== "en") {
+          lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+        }
+        var root = document.documentElement;
+        root.className += " js";
+        if (lang === "en") {
+          root.setAttribute("data-lang", "en");
+          root.lang = "en";
+          document.title = "404 - Page banished | Ramil";
+        }
+      })();
+    </script>
+    <!-- All styles are inline so the page renders anywhere: any missing path on Pages, or opened as a local file. -->
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #120a1a;
+        --ink: #f7f0f6;
+        --muted: #b9a9bd;
+        --line: rgba(255, 255, 255, 0.12);
+        --rose: #ff5c8a;
+        --trap: #c2508f;
+        --trap-dark: #6e1f52;
+        --sun: #ffc75a;
+        --teal: #3fd6c9;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        min-height: 100vh;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 60% 50% at 78% 45%, rgba(194, 80, 143, 0.35), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 10% 0%, rgba(255, 92, 138, 0.18), transparent 70%),
+          radial-gradient(ellipse 50% 50% at 0% 100%, rgba(63, 214, 201, 0.12), transparent 70%),
+          var(--bg);
+      }
+
+      /* Faint duel-field grid fading out toward the edges. */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+        mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .en,
+      .switch {
+        display: none !important;
+      }
+
+      html[data-lang="en"] .en {
+        display: inline !important;
+      }
+
+      html[data-lang="en"] div.en {
+        display: grid !important;
+      }
+
+      html[data-lang="en"] .zh {
+        display: none !important;
+      }
+
+      html.js:not([data-lang="en"]) .switch.zh,
+      html.js[data-lang="en"] .switch.en {
+        display: inline-flex !important;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        font-weight: 800;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        aspect-ratio: 1;
+        place-items: center;
+        color: var(--bg);
+        background: var(--ink);
+        border-radius: 8px;
+        font-size: 0.85rem;
+      }
+
+      .top-links {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .top-links a:hover {
+        color: var(--ink);
+      }
+
+      .switch {
+        padding: 6px 12px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+
+      .switch:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .stage {
+        display: grid;
+        min-height: calc(100vh - 160px);
+        grid-template-columns: minmax(0, 1fr) 320px;
+        align-items: center;
+        gap: 48px 72px;
+        padding: 24px 0 48px;
+      }
+
+      .copy {
+        display: grid;
+        gap: 22px;
+      }
+
+      .code {
+        margin: 0;
+        font-size: clamp(6rem, 17vw, 12.5rem);
+        font-weight: 900;
+        line-height: 0.82;
+        letter-spacing: -0.05em;
+        color: transparent;
+        background: linear-gradient(100deg, var(--rose), var(--sun) 48%, var(--teal));
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 10px 40px rgba(255, 92, 138, 0.35));
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        margin: 0;
+        padding: 6px 12px;
+        color: #ffd7e7;
+        background: rgba(194, 80, 143, 0.22);
+        border: 1px solid rgba(255, 92, 138, 0.45);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .tag::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--rose);
+        border-radius: 50%;
+        box-shadow: 0 0 12px var(--rose);
+        animation: blink 1.4s ease-in-out infinite;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4.4vw, 3.3rem);
+        line-height: 1.15;
+      }
+
+      h1 em {
+        font-style: normal;
+        color: #ff9cc0;
+      }
+
+      .text {
+        max-width: 540px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+
+      /* Duel log: what just happened, step by step. */
+      .log {
+        display: grid;
+        gap: 6px;
+        max-width: 540px;
+        margin: 0;
+        padding: 14px 16px;
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--trap);
+        border-radius: 10px;
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 0.85rem;
+        list-style: none;
+        color: #e5d6e4;
+      }
+
+      .log li::before {
+        content: "▸ ";
+        color: var(--rose);
+      }
+
+      .log .path {
+        color: var(--sun);
+        word-break: break-all;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 20px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-weight: 800;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        color: #1a0b16;
+        background: linear-gradient(100deg, #ff7aa2, var(--sun));
+        border-color: transparent;
+        box-shadow: 0 10px 30px rgba(255, 92, 138, 0.35);
+      }
+
+      .button.primary:hover {
+        box-shadow: 0 14px 36px rgba(255, 92, 138, 0.5);
+      }
+
+      .button.ghost {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .button.ghost:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        list-style: none;
+      }
+
+      .links a {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .links a:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      /* The trap card. */
+      .card-wrap {
+        perspective: 1000px;
+        justify-self: center;
+      }
+
+      .card {
+        width: 300px;
+        padding: 14px;
+        background: linear-gradient(155deg, #d566a1, var(--trap) 40%, var(--trap-dark));
+        border-radius: 14px;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+          0 30px 80px rgba(0, 0, 0, 0.55),
+          0 0 80px rgba(194, 80, 143, 0.45);
+        transform: rotateY(-14deg) rotateX(6deg) rotateZ(2deg);
+        animation: float 6s ease-in-out infinite;
+        color: #1b1320;
+      }
+
+      .card-name {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 0 12px;
+        padding: 7px 10px;
+        background: linear-gradient(180deg, #fff, #f1e2ec);
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: 900;
+      }
+
+      .card-attr {
+        display: grid;
+        flex: none;
+        width: 26px;
+        aspect-ratio: 1;
+        place-items: center;
+        color: white;
+        background: radial-gradient(circle at 35% 30%, #f08bbf, var(--trap-dark));
+        border: 2px solid #fff;
+        border-radius: 50%;
+        font-size: 0.78rem;
+      }
+
+      .card-art {
+        position: relative;
+        display: grid;
+        aspect-ratio: 1;
+        place-items: center;
+        overflow: hidden;
+        margin-bottom: 10px;
+        background: radial-gradient(circle at 50% 50%, #2a0f33, #0b0610 75%);
+        border: 3px solid #f1e2ec;
+      }
+
+      /* A spinning pit in the middle of the art box. */
+      .card-art::before {
+        content: "";
+        position: absolute;
+        width: 135%;
+        aspect-ratio: 1;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          rgba(255, 92, 138, 0.55),
+          transparent 25%,
+          rgba(255, 199, 90, 0.35),
+          transparent 50%,
+          rgba(63, 214, 201, 0.4),
+          transparent 75%,
+          rgba(255, 92, 138, 0.55)
+        );
+        border-radius: 50%;
+        animation: spin 9s linear infinite;
+      }
+
+      .card-art::after {
+        content: "";
+        position: absolute;
+        width: 52%;
+        aspect-ratio: 1;
+        background: radial-gradient(circle, #000 55%, rgba(0, 0, 0, 0.6) 70%, transparent 72%);
+        border-radius: 50%;
+        box-shadow: 0 0 40px 10px rgba(0, 0, 0, 0.8);
+      }
+
+      .card-art span {
+        position: relative;
+        z-index: 1;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 2.6rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-shadow: 0 0 18px rgba(255, 92, 138, 0.9);
+      }
+
+      .card-type {
+        margin: 0 0 6px;
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .card-effect {
+        margin: 0;
+        min-height: 92px;
+        padding: 10px 12px;
+        background: linear-gradient(180deg, #fbf4f8, #efe0ea);
+        border-radius: 4px;
+        font-size: 0.86rem;
+        line-height: 1.6;
+      }
+
+      .foot {
+        padding: 0 0 28px;
+        color: rgba(185, 169, 189, 0.6);
+        font-size: 0.8rem;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: rotateY(-14deg) rotateX(6deg) rotateZ(2deg) translateY(0);
+        }
+        50% {
+          transform: rotateY(-6deg) rotateX(2deg) rotateZ(-1deg) translateY(-14px);
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        .card-art::before,
+        .tag::before {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .stage {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .card-wrap {
+          order: -1;
+        }
+
+        /* The card already says 404 on small screens. */
+        .code {
+          display: none;
+        }
+
+        .card {
+          width: 240px;
+        }
+
+        .card-art span {
+          font-size: 2rem;
+        }
+
+        .card-effect {
+          min-height: 0;
+          font-size: 0.8rem;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .actions .button {
+          flex: 1 1 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" data-home aria-label="Home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>Ramil</span>
+        </a>
+        <nav class="top-links" aria-label="Primary navigation">
+          <a class="zh" href="/" data-home>首页</a>
+          <a class="en" href="/" data-home>Home</a>
+          <button class="switch zh" type="button" data-set-lang="en">English</button>
+          <button class="switch en" type="button" data-set-lang="zh">中文</button>
+        </nav>
+      </header>
+
+      <main class="stage">
+        <!-- Chinese version (default, also the no-JS version). -->
+        <div class="copy zh" lang="zh-CN">
+          <p class="code" aria-hidden="true">404</p>
+          <p class="tag">陷阱卡发动</p>
+          <h1>你踩中了<em>「奈落的落穴」</em></h1>
+          <p class="text">
+            这个页面刚被召唤上场，就被破坏并从游戏中除外了。除外的卡回不来，不过你可以回到首页，重新抽一手。
+          </p>
+          <ul class="log" aria-label="决斗记录">
+            <li>你召唤了 <span class="path" data-path>这个页面</span></li>
+            <li>对方发动陷阱卡「奈落的落穴」</li>
+            <li><span class="path" data-path>这个页面</span> 被破坏，除外</li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="/" data-home>回到首页，重新抽卡</a>
+            <a class="button ghost" href="/#amv" data-home="#amv">去看 AMV</a>
+          </div>
+          <ul class="links" aria-label="网站分区">
+            <li><a href="/#about" data-home="#about">关于</a></li>
+            <li><a href="/#interests" data-home="#interests">兴趣</a></li>
+            <li><a href="/#contact" data-home="#contact">联系</a></li>
+          </ul>
+        </div>
+
+        <!-- English version, shown when the visitor prefers English. -->
+        <div class="copy en" lang="en">
+          <p class="code" aria-hidden="true">404</p>
+          <p class="tag">Trap card activated</p>
+          <h1>You walked into <em>Bottomless Trap Hole</em></h1>
+          <p class="text">
+            This page was destroyed the moment it was summoned, then banished from play. Banished
+            cards don't come back, but you can head home and draw a fresh hand.
+          </p>
+          <ul class="log" aria-label="Duel log">
+            <li>You summoned <span class="path" data-path>this page</span></li>
+            <li>Opponent activates "Bottomless Trap Hole"</li>
+            <li><span class="path" data-path>this page</span> was destroyed and banished</li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="/" data-home>Back home, draw again</a>
+            <a class="button ghost" href="/#amv" data-home="#amv">See my AMVs</a>
+          </div>
+          <ul class="links" aria-label="Site sections">
+            <li><a href="/#about" data-home="#about">About</a></li>
+            <li><a href="/#interests" data-home="#interests">Interests</a></li>
+            <li><a href="/#contact" data-home="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="card-wrap" aria-hidden="true">
+          <div class="card">
+            <p class="card-name">
+              <span class="zh">奈落的落穴</span><span class="en">Bottomless Trap Hole</span>
+              <span class="card-attr">罠</span>
+            </p>
+            <div class="card-art"><span>404</span></div>
+            <p class="card-type"><span class="zh">【陷阱卡】</span><span class="en">[TRAP CARD]</span></p>
+            <p class="card-effect">
+              <span class="zh">访客请求一个不存在的网址时才能发动。那个页面破坏并除外。</span>
+              <span class="en">Activate only when a visitor requests a URL that does not exist. Destroy that page and banish it.</span>
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="foot">© Ramil</footer>
+    </div>
+
+    <script>
+      // Show the missing path in the duel log (online only).
+      if (location.protocol !== "file:") {
+        var path = decodeURIComponent(location.pathname);
+        if (path.length > 42) path = path.slice(0, 40) + "…";
+        document.querySelectorAll("[data-path]").forEach(function (el) {
+          el.textContent = "「" + path + "」";
+        });
+      }
+
+      // Opened as a local file, "/" is the drive root: point home links at the sibling index.html.
+      if (location.protocol === "file:") {
+        document.querySelectorAll("[data-home]").forEach(function (a) {
+          a.setAttribute("href", "index.html" + (a.getAttribute("data-home") || ""));
+        });
+      }
+
+      // Language buttons share the main site's saved setting.
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          try {
+            localStorage.setItem("site-language", button.getAttribute("data-set-lang"));
+          } catch (e) {}
+          location.reload();
+        });
+      });
+    </script>
+  </body>
+</html>
