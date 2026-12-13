@@ -674,7 +674,8 @@ h1 {
   justify-content: flex-end;
 }
 
-.contact-links a {
+.contact-links a,
+.contact-email {
   padding: 12px 14px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--line);
@@ -821,7 +822,8 @@ h1 {
   }
 
   .button,
-  .contact-links a {
+  .contact-links a,
+  .contact-email {
     flex: 1;
   }
 
@@ -851,4 +853,11 @@ h1 {
 /* AMV cards with a real cover image: drop the decorative overlay. */
 .amv-thumb.has-image::before {
   display: none;
+}
+
+/* Email is plain text: click once to select it, then copy. */
+.contact-email {
+  cursor: text;
+  user-select: all;
+  -webkit-user-select: all;
 }
