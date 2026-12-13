@@ -69,7 +69,7 @@ window.siteLocales.en = {
       meta: "2025 / 03:47 / J-pop",
       cardMeta: "2025 / 03:47 / Youthful feel",
       palette: "linear-gradient(135deg, #d85270, #e8b448)",
-      video: "https://www.bilibili.com/video/BV1H57fzfEg3/?spm_id_from=333.1387.homepage.video_card.click&vd_source=9e24a182878e1693d04c3a9cd891a010",
+      video: "https://www.bilibili.com/video/BV1H57fzfEg3/",
     },
     {
       title: "Cry in Tokyo",
