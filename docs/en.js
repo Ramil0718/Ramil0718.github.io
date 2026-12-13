@@ -65,17 +65,17 @@ window.siteLocales.en = {
   amvWorks: [
     {
       title: "\"Ryuko Matoi's Heartbeat Is a Single-Edged Blade Sprouting in the Bloodstream\"",
-      description: "A youthful rhythm edit, suitable for school, daily-life, or summer themes.",
+      description: "My first attempt at making an AMV.",
       meta: "2025 / 03:47 / J-pop",
-      cardMeta: "2025 / 03:47 / Youthful feel",
+      cardMeta: "2025 / 03:47",
       palette: "linear-gradient(135deg, #d85270, #e8b448)",
       video: "https://www.bilibili.com/video/BV1H57fzfEg3/",
     },
     {
       title: "Cry in Tokyo",
-      description: "A more lyrical segment that can show emotional flow, lyric timing, and character relationships.",
+      description: "Made for the 2026 Girls Band Cry fan-made Spring Festival Gala.",
       meta: "2026 / 04:03 / Anisong",
-      cardMeta: "2026 / 04:03 / Lyrical",
+      cardMeta: "2026 / 04:03",
       palette: "linear-gradient(135deg, #4568dc, #0f9691)",
       video: "https://www.bilibili.com/video/BV1cJZjBoEe2/",
     },

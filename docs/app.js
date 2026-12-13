@@ -94,7 +94,7 @@ function renderAmvWorks(locale) {
     const card = document.createElement("article");
     card.className = "amv-card";
     card.innerHTML = `
-      <div class="amv-thumb" style="--thumb-bg: ${work.palette}">
+      <div class="amv-thumb${work.thumbnail ? " has-image" : ""}" style="--thumb-bg: ${work.thumbnail ? `center / cover no-repeat url('${work.thumbnail}')` : work.palette}">
         <span class="play-mark" aria-hidden="true"></span>
       </div>
       <div>
