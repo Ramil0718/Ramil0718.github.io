@@ -47,6 +47,11 @@ function applyLanguage(lang) {
     }
   });
 
+  // Show only links meant for the current language.
+  document.querySelectorAll("[data-show-lang]").forEach((node) => {
+    node.hidden = node.dataset.showLang !== lang;
+  });
+
   languageOptions.forEach((option) => {
     option.setAttribute("aria-current", String(option.dataset.lang === lang));
   });
