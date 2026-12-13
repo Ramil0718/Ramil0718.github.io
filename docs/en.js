@@ -69,6 +69,7 @@ window.siteLocales.en = {
       meta: "2025 / 03:47 / J-pop",
       cardMeta: "2025 / 03:47",
       palette: "linear-gradient(135deg, #d85270, #e8b448)",
+      thumbnail: "images/amv-ryuko.jpg",
       video: "https://www.bilibili.com/video/BV1H57fzfEg3/",
     },
     {
@@ -77,6 +78,7 @@ window.siteLocales.en = {
       meta: "2026 / 04:03 / Anisong",
       cardMeta: "2026 / 04:03",
       palette: "linear-gradient(135deg, #4568dc, #0f9691)",
+      thumbnail: "images/amv-cry-in-tokyo.jpg",
       video: "https://www.bilibili.com/video/BV1cJZjBoEe2/",
     },
   ],
