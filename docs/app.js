@@ -212,5 +212,8 @@ dialog.addEventListener("close", () => {
   dialogMedia.innerHTML = "";
 });
 
+// JS is running: show JS-only controls such as the language menu.
+document.documentElement.classList.remove("no-js");
+
 // Initial render.
 applyLanguage(currentLang);

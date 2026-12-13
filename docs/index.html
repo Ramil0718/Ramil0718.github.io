@@ -1,10 +1,27 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Ramil 的个人网站。" />
     <title>Ramil - 个人主页</title>
+    <link rel="canonical" href="https://ramil0718.github.io/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="theme-color" content="#faf8f4" />
+
+    <!-- Link previews (WeChat / QQ / Telegram / Discord / X etc.). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ramil" />
+    <meta property="og:title" content="Ramil - 个人主页" />
+    <meta property="og:description" content="Ramil 的个人网站：日本动画、J-pop 和少量 AMV 作品。" />
+    <meta property="og:url" content="https://ramil0718.github.io/" />
+    <meta property="og:image" content="https://ramil0718.github.io/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -12,16 +29,16 @@
       <!-- Header: site name, navigation links, and language switcher. -->
       <header class="topbar" aria-label="Site header">
         <a class="brand" href="#top" aria-label="Home">
-          <span class="brand-mark" aria-hidden="true" data-i18n="brandMark"></span>
-          <span data-i18n="brand"></span>
+          <span class="brand-mark" aria-hidden="true" data-i18n="brandMark">R</span>
+          <span data-i18n="brand">Ramil</span>
         </a>
 
         <!-- Main navigation: these links jump to sections on this page. -->
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#about" data-i18n="navAbout"></a>
-          <a href="#interests" data-i18n="navInterests"></a>
-          <a href="#amv" data-i18n="navAmv"></a>
-          <a href="#contact" data-i18n="navContact"></a>
+          <a href="#about" data-i18n="navAbout">关于</a>
+          <a href="#interests" data-i18n="navInterests">兴趣</a>
+          <a href="#amv" data-i18n="navAmv">AMV</a>
+          <a href="#contact" data-i18n="navContact">联系</a>
         </nav>
 
         <!-- Language menu: labels and page text live in zh.js and en.js. -->
@@ -33,7 +50,7 @@
             aria-expanded="false"
             id="languageButton"
           >
-            <span id="currentLanguage"></span>
+            <span id="currentLanguage">中文</span>
             <span class="chevron" aria-hidden="true"></span>
           </button>
           <div class="language-menu" role="menu" aria-labelledby="languageButton">
@@ -47,27 +64,28 @@
         <!-- Hero: first screen introduction and quick profile card. -->
         <section class="hero" aria-labelledby="heroTitle">
           <div class="hero-copy">
-            <p class="eyebrow" data-i18n="eyebrow"></p>
-            <h1 id="heroTitle" data-i18n="heroTitle"></h1>
-            <p class="hero-text" data-i18n="heroText"></p>
+            <p class="eyebrow" data-i18n="eyebrow">个人主页</p>
+            <h1 id="heroTitle" data-i18n="heroTitle">你好
+我是Ramil</h1>
+            <p class="hero-text" data-i18n="heroText">这是一个简洁的个人网站，用来放我的简介、兴趣、近况，以及少量 AMV 作品。</p>
             <div class="hero-actions">
-              <a class="button primary" href="#about" data-i18n="learnMore"></a>
-              <a class="button ghost" href="#interests" data-i18n="viewInterests"></a>
+              <a class="button primary" href="#about" data-i18n="learnMore">了解我</a>
+              <a class="button ghost" href="#interests" data-i18n="viewInterests">我的兴趣</a>
             </div>
           </div>
 
           <aside class="intro-card" aria-label="Quick profile">
-            <div class="avatar" aria-hidden="true" data-i18n="avatar"></div>
-            <p class="intro-name" data-i18n="introName"></p>
-            <p class="intro-line" data-i18n="introLine"></p>
+            <div class="avatar" aria-hidden="true" data-i18n="avatar">R</div>
+            <p class="intro-name" data-i18n="introName">Ramil</p>
+            <p class="intro-line" data-i18n="introLine">喜欢日本动画、J-pop 和偶尔剪辑的人。</p>
             <dl class="intro-list">
               <div>
-                <dt data-i18n="statusLabel"></dt>
-                <dd data-i18n="statusValue"></dd>
+                <dt data-i18n="statusLabel">状态</dt>
+                <dd data-i18n="statusValue">尝试硕士毕业</dd>
               </div>
               <div>
-                <dt data-i18n="soundLabel"></dt>
-                <dd data-i18n="soundValue"></dd>
+                <dt data-i18n="soundLabel">最近在听</dt>
+                <dd data-i18n="soundValue">J-pop 和 动漫音乐 歌单</dd>
               </div>
             </dl>
           </aside>
@@ -76,9 +94,9 @@
         <!-- About: short personal description. -->
         <section class="about-section" id="about" aria-labelledby="aboutTitle">
           <div class="about-heading">
-            <p class="section-kicker" data-i18n="aboutKicker"></p>
-            <h2 id="aboutTitle" data-i18n="aboutTitle"></h2>
-            <p class="about-intro" data-i18n="aboutIntro"></p>
+            <p class="section-kicker" data-i18n="aboutKicker">About</p>
+            <h2 id="aboutTitle" data-i18n="aboutTitle">梦想成为有文化的肥宅</h2>
+            <p class="about-intro" data-i18n="aboutIntro">我是 Ramil，喜欢看动画、听 J-pop，也会偶尔剪 AMV 的人。这里记录一些关于兴趣和创作的小片段。</p>
           </div>
           <div class="education-panel">
             <div class="education-toggle" role="tablist" aria-label="Education stage">
@@ -88,18 +106,19 @@
                 role="tab"
                 aria-selected="true"
                 data-education-stage="undergrad"
-              ></button>
+              >本科</button>
               <button
                 type="button"
                 role="tab"
                 aria-selected="false"
                 data-education-stage="master"
-              ></button>
+              >硕士</button>
             </div>
             <div class="education-copy" aria-live="polite">
-              <p class="education-meta" id="educationMeta"></p>
-              <h3 id="educationTitle"></h3>
-              <p id="educationText"></p>
+              <p class="education-meta" id="educationMeta">2021-2025 / 杭州</p>
+              <h3 id="educationTitle">浙江大学 化学系</h3>
+              <p id="educationText">2021-2025年于杭州完成本科学业
+毕业设计主攻生物化学方向</p>
             </div>
           </div>
         </section>
@@ -108,8 +127,8 @@
         <section class="interests-section" id="interests" aria-labelledby="interestsTitle">
           <div class="section-heading">
             <div>
-              <p class="section-kicker" data-i18n="interestsKicker"></p>
-              <h2 id="interestsTitle" data-i18n="interestsTitle"></h2>
+              <p class="section-kicker" data-i18n="interestsKicker">Interests</p>
+              <h2 id="interestsTitle" data-i18n="interestsTitle">我常常回到这些东西里</h2>
             </div>
           </div>
           <div class="interest-grid">
@@ -118,9 +137,9 @@
               <summary>
                 <span class="interest-icon">01</span>
                 <span class="interest-arrow" aria-hidden="true">+</span>
-                <h3 data-i18n="animeTitle"></h3>
-                <p data-i18n="animeText"></p>
-                <span class="menu-hint" data-i18n="choosePlatform"></span>
+                <h3 data-i18n="animeTitle">日本动画</h3>
+                <p data-i18n="animeText">平时最爱的消遣方式。</p>
+                <span class="menu-hint" data-i18n="choosePlatform">选择平台</span>
               </summary>
               <div class="platform-menu">
                 <a href="https://bangumi.tv/user/947397" target="_blank" rel="noreferrer">Bangumi</a>
@@ -134,9 +153,9 @@
               <summary>
                 <span class="interest-icon">02</span>
                 <span class="interest-arrow" aria-hidden="true">+</span>
-                <h3 data-i18n="musicTitle"></h3>
-                <p data-i18n="musicText"></p>
-                <span class="menu-hint" data-i18n="choosePlatform"></span>
+                <h3 data-i18n="musicTitle">J-pop</h3>
+                <p data-i18n="musicText">点击关注我的歌单。</p>
+                <span class="menu-hint" data-i18n="choosePlatform">选择平台</span>
               </summary>
               <div class="platform-menu">
                 <a href="https://music.163.com/#/playlist?id=633953835" target="_blank" rel="noreferrer">NetEase Cloud Music</a>
@@ -150,14 +169,14 @@
               <summary>
                 <span class="interest-icon">03</span>
                 <span class="interest-arrow" aria-hidden="true">+</span>
-                <h3 data-i18n="editTitle"></h3>
-                <p data-i18n="editText"></p>
-                <span class="menu-hint" data-i18n="choosePlatform"></span>
+                <h3 data-i18n="editTitle">剪辑</h3>
+                <p data-i18n="editText">对于节奏的入门。</p>
+                <span class="menu-hint" data-i18n="choosePlatform">选择平台</span>
               </summary>
               <div class="platform-menu">
                 <!-- data-show-lang: link only shows on that language's page. -->
                 <a href="https://space.bilibili.com/7460287" target="_blank" rel="noreferrer" data-show-lang="zh">Bilibili</a>
-                <a href="https://www.youtube.com/@Ram1l" target="_blank" rel="noreferrer" data-show-lang="en">YouTube</a>
+                <a href="https://www.youtube.com/@Ram1l" target="_blank" rel="noreferrer" data-show-lang="en" hidden>YouTube</a>
                 <!-- <a href="https://vimeo.com/yourname" target="_blank" rel="noreferrer">Vimeo</a> -->
               </div>
             </details>
@@ -168,20 +187,44 @@
         <section class="amv-section" id="amv" aria-labelledby="amvTitle">
           <div class="section-heading compact">
             <div>
-              <p class="section-kicker" data-i18n="amvKicker"></p>
-              <h2 id="amvTitle" data-i18n="amvTitle"></h2>
+              <p class="section-kicker" data-i18n="amvKicker">AMV corner</p>
+              <h2 id="amvTitle" data-i18n="amvTitle">少量个人 AMV 作品</h2>
             </div>
-            <p data-i18n="amvIntro"></p>
+            <p data-i18n="amvIntro">作品展示。</p>
           </div>
 
-          <div class="amv-list" id="amvList"></div>
+          <div class="amv-list" id="amvList">
+            <!-- Static fallback for no-JS visitors; app.js replaces these cards. Keep in sync with zh.js. -->
+            <article class="amv-card">
+              <div class="amv-thumb has-image" style="--thumb-bg: center / cover no-repeat url('images/amv-ryuko.jpg')">
+                <span class="play-mark" aria-hidden="true"></span>
+              </div>
+              <div>
+                <p class="work-meta">2025 / 03:47</p>
+                <h3>「缠流子的心跳，是单片刃在血管里发芽」</h3>
+                <p>第一次尝试做AMV</p>
+              </div>
+              <a class="amv-link" href="https://www.bilibili.com/video/BV1H57fzfEg3/" target="_blank" rel="noreferrer">预览</a>
+            </article>
+            <article class="amv-card">
+              <div class="amv-thumb has-image" style="--thumb-bg: center / cover no-repeat url('images/amv-cry-in-tokyo.jpg')">
+                <span class="play-mark" aria-hidden="true"></span>
+              </div>
+              <div>
+                <p class="work-meta">2026 / 04:03</p>
+                <h3>Cry in Tokyo</h3>
+                <p>2026 Girls Band Cry 同人迎春晚会作品</p>
+              </div>
+              <a class="amv-link" href="https://www.bilibili.com/video/BV1cJZjBoEe2/" target="_blank" rel="noreferrer">预览</a>
+            </article>
+          </div>
         </section>
 
         <!-- Contact: simple outgoing links. -->
         <section class="contact" id="contact" aria-labelledby="contactTitle">
           <div>
-            <p class="section-kicker" data-i18n="contactKicker"></p>
-            <h2 id="contactTitle" data-i18n="contactTitle"></h2>
+            <p class="section-kicker" data-i18n="contactKicker">Contact</p>
+            <h2 id="contactTitle" data-i18n="contactTitle">欢迎来聊聊动画、音乐或剪辑。</h2>
           </div>
           <div class="contact-links">
             <span class="contact-email">ramil_p@zuaa.zju.edu.cn</span>
