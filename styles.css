@@ -847,3 +847,8 @@ h1 {
 [hidden] {
   display: none !important;
 }
+
+/* AMV cards with a real cover image: drop the decorative overlay. */
+.amv-thumb.has-image::before {
+  display: none;
+}
