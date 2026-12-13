@@ -69,11 +69,11 @@ window.siteLocales.zh = {
       meta: "2025 / 03:47 / J-pop",
       cardMeta: "2025 / 03:47 ",
       palette: "linear-gradient(135deg, #d85270, #e8b448)",
-      video: "https://www.bilibili.com/video/BV1H57fzfEg3/?spm_id_from=333.1387.homepage.video_card.click&vd_source=9e24a182878e1693d04c3a9cd891a010",
+      video: "https://www.bilibili.com/video/BV1H57fzfEg3/",
     },
     {
       title: "Cry in Tokyo",
-      description: "2026 Gilrs Band Cry 同人迎春晚会作品",
+      description: "2026 Girls Band Cry 同人迎春晚会作品",
       meta: "2026 / 04:03 / Anisong",
       cardMeta: "2026 / 04:03 / 抒情",
       palette: "linear-gradient(135deg, #4568dc, #0f9691)",
