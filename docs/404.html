@@ -522,9 +522,74 @@
         }
       }
 
+      /* Phones: everything has to fit on one screen, so trim to card + message + buttons. */
       @media (max-width: 520px) {
+        .topbar {
+          padding: 12px 0;
+        }
+
+        .stage {
+          min-height: 0;
+          gap: 14px;
+          padding: 4px 0 16px;
+        }
+
+        .copy {
+          gap: 14px;
+        }
+
+        .card {
+          width: 132px;
+          padding: 8px;
+          border-radius: 10px;
+        }
+
+        .card-name {
+          margin-bottom: 6px;
+          padding: 4px 6px;
+          font-size: 0.72rem;
+        }
+
+        .card-attr {
+          width: 18px;
+          font-size: 0.6rem;
+          border-width: 1px;
+        }
+
+        .card-art {
+          margin-bottom: 0;
+          border-width: 2px;
+        }
+
+        .card-art span {
+          font-size: 1.5rem;
+        }
+
+        /* The body text already says the same thing as the card effect and the duel log. */
+        .card-type,
+        .card-effect,
+        .log,
+        .hint,
+        .links {
+          display: none;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+        }
+
+        .text {
+          font-size: 0.95rem;
+          line-height: 1.65;
+        }
+
         .actions .button {
           flex: 1 1 100%;
+          min-height: 44px;
+        }
+
+        .foot {
+          display: none;
         }
       }
     </style>
@@ -578,8 +643,8 @@
           <p class="tag">Face-down trap, revealed!</p>
           <h1>Trap activated: <em>404 · Void Pitfall</em>!</h1>
           <p class="text">
-            The page you tried to summon got swallowed into another dimension the moment it hit the
-            field. <strong>It doesn't exist on this site</strong> (the link may be wrong, or the page was
+            The page you tried to summon got swallowed into another dimension.
+            <strong>It doesn't exist on this site</strong> (the link may be wrong, or the page was
             removed).<br />
             But the duel isn't over! Hit the button below to <strong>return to Ramil's homepage</strong>
             and take your turn again.
