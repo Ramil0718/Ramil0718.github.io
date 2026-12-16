@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#120a1a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>404 - 页面已被除外 | Ramil</title>
+    <title>404 - 页面被放逐到异次元 | Ramil</title>
     <script>
       // Pick one language before first paint: saved site choice first, then the browser.
       // Without JS the page simply stays in Chinese.
@@ -23,7 +23,7 @@
         if (lang === "en") {
           root.setAttribute("data-lang", "en");
           root.lang = "en";
-          document.title = "404 - Page banished | Ramil";
+          document.title = "404 - Page banished to another dimension | Ramil";
         }
       })();
     </script>
@@ -231,6 +231,7 @@
 
       h1 em {
         font-style: normal;
+        white-space: nowrap;
         color: #ff9cc0;
       }
 
@@ -308,6 +309,17 @@
 
       .button.ghost:hover {
         background: rgba(255, 255, 255, 0.12);
+      }
+
+      .text strong {
+        color: var(--ink);
+      }
+
+      .hint {
+        margin: -10px 0 0;
+        color: var(--sun);
+        font-size: 0.9rem;
+        font-weight: 700;
       }
 
       .links {
@@ -511,9 +523,75 @@
         }
       }
 
+      /* Phones: everything has to fit on one screen, so trim to card + message + buttons. */
       @media (max-width: 520px) {
+        .topbar {
+          padding: 12px 0;
+        }
+
+        .stage {
+          min-height: 0;
+          gap: 14px;
+          padding: 4px 0 16px;
+        }
+
+        .copy {
+          gap: 14px;
+        }
+
+        .card {
+          width: 150px;
+          padding: 8px;
+          border-radius: 10px;
+        }
+
+        .card-name {
+          margin-bottom: 6px;
+          padding: 4px 6px;
+          font-size: 0.66rem;
+          white-space: nowrap;
+        }
+
+        .card-attr {
+          width: 18px;
+          font-size: 0.6rem;
+          border-width: 1px;
+        }
+
+        .card-art {
+          margin-bottom: 0;
+          border-width: 2px;
+        }
+
+        .card-art span {
+          font-size: 1.5rem;
+        }
+
+        /* The body text already says the same thing as the card effect and the duel log. */
+        .card-type,
+        .card-effect,
+        .log,
+        .hint,
+        .links {
+          display: none;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+        }
+
+        .text {
+          font-size: 0.95rem;
+          line-height: 1.65;
+        }
+
         .actions .button {
           flex: 1 1 100%;
+          min-height: 44px;
+        }
+
+        .foot {
+          display: none;
         }
       }
     </style>
@@ -537,20 +615,23 @@
         <!-- Chinese version (default, also the no-JS version). -->
         <div class="copy zh" lang="zh-CN">
           <p class="code" aria-hidden="true">404</p>
-          <p class="tag">陷阱卡发动</p>
-          <h1>你踩中了<em>「奈落的落穴」</em></h1>
+          <p class="tag">盖伏的陷阱卡，翻开！</p>
+          <h1>陷阱发动！<br /><em>「404·次元落穴」</em></h1>
           <p class="text">
-            这个页面刚被召唤上场，就被破坏并从游戏中除外了。除外的卡回不来，不过你可以回到首页，重新抽一手。
+            你召唤的这个页面，刚踏上场地就被吞进了异次元，<strong>它不存在于这个网站上</strong>（网址可能打错了，或页面已被删除）。<br />
+            但别慌，决斗还没结束！点下面的按钮，<strong>回到 Ramil 的个人主页</strong>，重新开始你的回合。
           </p>
           <ul class="log" aria-label="决斗记录">
-            <li>你召唤了 <span class="path" data-path>这个页面</span></li>
-            <li>对方发动陷阱卡「奈落的落穴」</li>
-            <li><span class="path" data-path>这个页面</span> 被破坏，除外</li>
+            <li>你的回合：召唤 <span class="path" data-path>这个页面</span></li>
+            <li>盖伏的陷阱翻开：「404·次元落穴」</li>
+            <li><span class="path" data-path>这个页面</span> 被放逐到异次元（页面不存在）</li>
+            <li>剩下的路只有一条：回到首页</li>
           </ul>
           <div class="actions">
-            <a class="button primary" href="/" data-home>回到首页，重新抽卡</a>
-            <a class="button ghost" href="/#amv" data-home="#amv">去看 AMV</a>
+            <a class="button primary" href="/" data-home>⟲ 返回首页 · 再战一回合</a>
+            <a class="button ghost" href="/#amv" data-home="#amv">直接去看 AMV</a>
           </div>
+          <p class="hint">↑ 迷路了？点「返回首页」就能回到 Ramil 的个人主页</p>
           <ul class="links" aria-label="网站分区">
             <li><a href="/#about" data-home="#about">关于</a></li>
             <li><a href="/#interests" data-home="#interests">兴趣</a></li>
@@ -561,21 +642,26 @@
         <!-- English version, shown when the visitor prefers English. -->
         <div class="copy en" lang="en">
           <p class="code" aria-hidden="true">404</p>
-          <p class="tag">Trap card activated</p>
-          <h1>You walked into <em>Bottomless Trap Hole</em></h1>
+          <p class="tag">Face-down trap, revealed!</p>
+          <h1>Trap activated!<br /><em>“404 · Void Pitfall”</em></h1>
           <p class="text">
-            This page was destroyed the moment it was summoned, then banished from play. Banished
-            cards don't come back, but you can head home and draw a fresh hand.
+            The page you tried to summon got swallowed into another dimension.
+            <strong>It doesn't exist on this site</strong> (the link may be wrong, or the page was
+            removed).<br />
+            But the duel isn't over! Hit the button below to <strong>return to Ramil's homepage</strong>
+            and take your turn again.
           </p>
           <ul class="log" aria-label="Duel log">
-            <li>You summoned <span class="path" data-path>this page</span></li>
-            <li>Opponent activates "Bottomless Trap Hole"</li>
-            <li><span class="path" data-path>this page</span> was destroyed and banished</li>
+            <li>Your turn: you summon <span class="path" data-path>this page</span></li>
+            <li>Face-down trap flips: "404 · Void Pitfall"</li>
+            <li><span class="path" data-path>this page</span> is banished to another dimension (page not found)</li>
+            <li>Only one path left: back to the homepage</li>
           </ul>
           <div class="actions">
-            <a class="button primary" href="/" data-home>Back home, draw again</a>
-            <a class="button ghost" href="/#amv" data-home="#amv">See my AMVs</a>
+            <a class="button primary" href="/" data-home>⟲ Back to homepage · Duel again</a>
+            <a class="button ghost" href="/#amv" data-home="#amv">Skip to my AMVs</a>
           </div>
+          <p class="hint">↑ Lost? “Back to homepage” takes you to Ramil's main page</p>
           <ul class="links" aria-label="Site sections">
             <li><a href="/#about" data-home="#about">About</a></li>
             <li><a href="/#interests" data-home="#interests">Interests</a></li>
@@ -586,14 +672,14 @@
         <div class="card-wrap" aria-hidden="true">
           <div class="card">
             <p class="card-name">
-              <span class="zh">奈落的落穴</span><span class="en">Bottomless Trap Hole</span>
+              <span class="zh">404·次元落穴</span><span class="en">404 · Void Pitfall</span>
               <span class="card-attr">罠</span>
             </p>
             <div class="card-art"><span>404</span></div>
             <p class="card-type"><span class="zh">【陷阱卡】</span><span class="en">[TRAP CARD]</span></p>
             <p class="card-effect">
-              <span class="zh">访客请求一个不存在的网址时才能发动。那个页面破坏并除外。</span>
-              <span class="en">Activate only when a visitor requests a URL that does not exist. Destroy that page and banish it.</span>
+              <span class="zh">①：访客踏入不存在的网址时才能发动。那个页面放逐至异次元，永不归来。<br />②：这张卡发动后，访客可以返回首页，重新开始回合。</span>
+              <span class="en">①: Activate only when a visitor steps onto a URL that doesn't exist. Banish that page to another dimension, forever.<br />②: After this card resolves, the visitor may return home and start a new turn.</span>
             </p>
           </div>
         </div>
