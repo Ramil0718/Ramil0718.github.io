@@ -47,6 +47,7 @@ window.siteLocales.en = {
     contactKicker: "Contact",
     contactTitle: "Feel free to talk about anime, music, or editing.",
     preview: "Preview",
+    watchOriginal: "Not playing? Watch on Bilibili ↗",
   },
 
   education: {

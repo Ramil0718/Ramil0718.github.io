@@ -47,6 +47,7 @@ window.siteLocales.zh = {
     contactKicker: "Contact",
     contactTitle: "欢迎来聊聊动画、音乐或剪辑。",
     preview: "预览",
+    watchOriginal: "播放不了？去 B 站看 ↗",
   },
 
   education: {
