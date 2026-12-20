@@ -46,6 +46,10 @@ window.siteLocales.en = {
     amvIntro: "A showcase of works.",
     contactKicker: "Contact",
     contactTitle: "Feel free to talk about anime, music, or editing.",
+    statsViews: "Views",
+    statsViewsUnit: "",
+    statsVisitors: "Visitors",
+    statsVisitorsUnit: "",
     preview: "Preview",
   },
 
