@@ -47,6 +47,7 @@ window.siteLocales.en = {
     contactKicker: "Contact",
     contactTitle: "Feel free to talk about anime, music, or editing.",
     preview: "Preview",
+    watchOriginal: "Not playing? Watch on YouTube ↗",
   },
 
   education: {
@@ -70,7 +71,7 @@ window.siteLocales.en = {
       cardMeta: "2025 / 03:47",
       palette: "linear-gradient(135deg, #d85270, #e8b448)",
       thumbnail: "images/amv-ryuko.jpg",
-      video: "https://www.bilibili.com/video/BV1H57fzfEg3/",
+      video: "https://youtu.be/oNd5OrBXMQY",
     },
     {
       title: "Cry in Tokyo",
@@ -79,7 +80,7 @@ window.siteLocales.en = {
       cardMeta: "2026 / 04:03",
       palette: "linear-gradient(135deg, #4568dc, #0f9691)",
       thumbnail: "images/amv-cry-in-tokyo.jpg",
-      video: "https://www.bilibili.com/video/BV1cJZjBoEe2/",
+      video: "https://youtu.be/5725MMvZick",
     },
   ],
 };

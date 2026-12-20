@@ -15,6 +15,7 @@ const dialogTitle = document.querySelector("#dialogTitle");
 const dialogDescription = document.querySelector("#dialogDescription");
 const dialogMeta = document.querySelector("#dialogMeta");
 const dialogClose = document.querySelector(".dialog-close");
+const dialogSource = document.querySelector("#dialogSource");
 const educationButtons = document.querySelectorAll("[data-education-stage]");
 const educationMeta = document.querySelector("#educationMeta");
 const educationTitle = document.querySelector("#educationTitle");
@@ -114,15 +115,20 @@ function renderAmvWorks(locale) {
   });
 }
 
-// Convert regular Bilibili video links into embeddable player links.
+// Convert regular Bilibili / YouTube video links into embeddable player links.
 function getEmbedUrl(url) {
-  if (url.includes("player.bilibili.com")) {
+  if (url.includes("player.bilibili.com") || url.includes("youtube.com/embed/")) {
     return url;
+  }
+
+  const youtubeMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{11})/);
+  if (youtubeMatch) {
+    return `https://www.youtube.com/embed/${youtubeMatch[1]}`;
   }
 
   const bilibiliMatch = url.match(/bilibili\.com\/video\/(BV[a-zA-Z0-9]+)/);
   if (bilibiliMatch) {
-    return `https://player.bilibili.com/player.html?bvid=${bilibiliMatch[1]}&page=1`;
+    return `https://player.bilibili.com/player.html?bvid=${bilibiliMatch[1]}&page=1&isOutside=true`;
   }
 
   return url;
@@ -137,11 +143,16 @@ function openWork(index) {
   dialogDescription.textContent = work.description;
   dialogMeta.textContent = work.meta;
 
+  // Fallback link: if the embedded player fails, watch on the original page.
+  dialogSource.hidden = !work.video;
+  dialogSource.href = work.video || "#";
+  dialogSource.textContent = locale.text.watchOriginal;
+
   if (work.video) {
     const videoUrl = getEmbedUrl(work.video);
     const isEmbed = videoUrl.includes("youtube.com") || videoUrl.includes("player.bilibili.com");
     dialogMedia.innerHTML = isEmbed
-      ? `<iframe src="${videoUrl}" title="${work.title}" allowfullscreen></iframe>`
+      ? `<iframe src="${videoUrl}" title="${work.title}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
       : `<video src="${videoUrl}" controls></video>`;
   } else {
     dialogMedia.innerHTML = `<div class="amv-thumb" style="height: 100%; border-radius: 0; --thumb-bg: ${work.palette}">
@@ -191,12 +202,25 @@ educationButtons.forEach((button) => {
   });
 });
 
+// Bilibili's embedded player often fails on phones (e.g. Chrome on Android shows
+// "播放失败"), so on touch devices Bilibili previews open the video page directly,
+// which hands off to the Bilibili app or its mobile site. YouTube embeds still play inline.
+const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
 // Open AMV previews when a preview button is clicked.
 amvList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-work-index]");
-  if (button) {
-    openWork(Number(button.dataset.workIndex));
+  if (!button) {
+    return;
   }
+
+  const work = getLocale(currentLang).amvWorks[Number(button.dataset.workIndex)];
+  if (isTouchDevice && work.video && work.video.includes("bilibili.com")) {
+    window.open(work.video, "_blank", "noreferrer");
+    return;
+  }
+
+  openWork(Number(button.dataset.workIndex));
 });
 
 // Dialog close controls.
