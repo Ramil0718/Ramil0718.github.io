@@ -115,10 +115,15 @@ function renderAmvWorks(locale) {
   });
 }
 
-// Convert regular Bilibili video links into embeddable player links.
+// Convert regular Bilibili / YouTube video links into embeddable player links.
 function getEmbedUrl(url) {
-  if (url.includes("player.bilibili.com")) {
+  if (url.includes("player.bilibili.com") || url.includes("youtube.com/embed/")) {
     return url;
+  }
+
+  const youtubeMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{11})/);
+  if (youtubeMatch) {
+    return `https://www.youtube.com/embed/${youtubeMatch[1]}`;
   }
 
   const bilibiliMatch = url.match(/bilibili\.com\/video\/(BV[a-zA-Z0-9]+)/);
