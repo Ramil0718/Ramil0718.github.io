@@ -42,7 +42,7 @@ function applyLanguage(lang) {
 
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const key = node.dataset.i18n;
-    if (locale.text[key]) {
+    if (locale.text[key] !== undefined) {
       node.textContent = locale.text[key];
     }
   });

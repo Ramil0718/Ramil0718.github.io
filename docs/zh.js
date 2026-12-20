@@ -46,6 +46,10 @@ window.siteLocales.zh = {
     amvIntro: "作品展示。",
     contactKicker: "Contact",
     contactTitle: "欢迎来聊聊动画、音乐或剪辑。",
+    statsViews: "总访问",
+    statsViewsUnit: "次",
+    statsVisitors: "访客",
+    statsVisitorsUnit: "人",
     preview: "预览",
   },
 

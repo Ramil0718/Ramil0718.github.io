@@ -234,6 +234,19 @@
           </div>
         </section>
       </main>
+
+      <!-- Visit counter: numbers are filled by Vercount (events.vercount.one). -->
+      <footer class="site-footer">
+        <p class="visit-stats">
+          <span data-i18n="statsViews">总访问</span>
+          <strong id="vercount_value_site_pv">—</strong>
+          <span data-i18n="statsViewsUnit">次</span>
+          <span class="stats-dot" aria-hidden="true">·</span>
+          <span data-i18n="statsVisitors">访客</span>
+          <strong id="vercount_value_site_uv">—</strong>
+          <span data-i18n="statsVisitorsUnit">人</span>
+        </p>
+      </footer>
     </div>
 
     <!-- AMV preview dialog: app.js fills this when a preview button is clicked. -->
@@ -250,5 +263,6 @@
     <script src="./zh.js"></script>
     <script src="./en.js"></script>
     <script src="./app.js"></script>
+    <script defer src="https://events.vercount.one/js"></script>
   </body>
 </html>
