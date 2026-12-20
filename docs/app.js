@@ -202,12 +202,25 @@ educationButtons.forEach((button) => {
   });
 });
 
+// Bilibili's embedded player often fails on phones (e.g. Chrome on Android shows
+// "播放失败"), so on touch devices Bilibili previews open the video page directly,
+// which hands off to the Bilibili app or its mobile site. YouTube embeds still play inline.
+const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
 // Open AMV previews when a preview button is clicked.
 amvList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-work-index]");
-  if (button) {
-    openWork(Number(button.dataset.workIndex));
+  if (!button) {
+    return;
   }
+
+  const work = getLocale(currentLang).amvWorks[Number(button.dataset.workIndex)];
+  if (isTouchDevice && work.video && work.video.includes("bilibili.com")) {
+    window.open(work.video, "_blank", "noreferrer");
+    return;
+  }
+
+  openWork(Number(button.dataset.workIndex));
 });
 
 // Dialog close controls.
